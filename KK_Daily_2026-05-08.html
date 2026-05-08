@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>KK Daily Report · 2026.05.08</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe6;
+    --bg-side: #ede6d6;
+    --bg-tint: #ebe4d6;
+    --ink: #1a1814;
+    --ink-soft: #4a453d;
+    --ink-mute: #8a8478;
+    --rule: #d4cdbd;
+    --rule-soft: #e0d8c6;
+    --accent: #c8341b;
+    --paper-shadow: rgba(26, 24, 20, 0.06);
+    --side-width: 280px;
+  }
+  [data-theme="dark"] {
+    --bg: #14110d;
+    --bg-side: #100e0a;
+    --bg-tint: #1c1813;
+    --ink: #ede6d6;
+    --ink-soft: #b8b0a0;
+    --ink-mute: #756f64;
+    --rule: #2e2820;
+    --rule-soft: #221d17;
+    --accent: #ff5a3c;
+    --paper-shadow: rgba(0, 0, 0, 0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'IBM Plex Sans', 'Noto Sans SC', system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65; min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .layout { display: grid; grid-template-columns: var(--side-width) 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--bg-side); border-right: 1px solid var(--rule);
+    padding: 32px 24px 24px;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+  .brand { border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+  .brand-mark {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50;
+    font-weight: 500; font-size: 36px; line-height: 0.95;
+    letter-spacing: -0.03em; margin-bottom: 4px;
+  }
+  .brand-mark em {
+    font-style: italic; color: var(--accent);
+    font-variation-settings: 'opsz' 144, 'SOFT' 100;
+  }
+  .brand-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .brand-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-mute); line-height: 1.7;
+  }
+  .brand-meta div { display: flex; align-items: center; gap: 8px; }
+  .dot { display: inline-block; width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
+  .toc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink-mute); margin-bottom: 14px;
+  }
+  .toc-list { display: flex; flex-direction: column; gap: 2px; }
+  .toc-item {
+    display: grid; grid-template-columns: 24px 1fr auto;
+    gap: 10px; align-items: baseline;
+    padding: 10px 10px 10px 4px; border-radius: 6px;
+    text-decoration: none; color: var(--ink);
+    transition: all 0.2s; cursor: pointer; position: relative;
+  }
+  .toc-item::before {
+    content: ""; position: absolute; left: -24px; top: 50%;
+    transform: translateY(-50%);
+    width: 2px; height: 0; background: var(--accent);
+    transition: height 0.25s ease;
+  }
+  .toc-item.active::before { height: 60%; }
+  .toc-item.active .toc-title { color: var(--accent); font-weight: 600; }
+  .toc-item:hover { background: var(--rule-soft); }
+  .toc-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-mute); }
+  .toc-title {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-size: 16px; font-weight: 500;
+    letter-spacing: -0.005em; transition: color 0.2s;
+  }
+  .toc-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+    background: var(--bg); padding: 2px 6px; border-radius: 3px;
+  }
+  .toc-substories {
+    list-style: none; margin-left: 34px; padding: 4px 0 8px;
+    border-left: 1px solid var(--rule); display: none;
+  }
+  .toc-item-wrap.expanded .toc-substories { display: block; }
+  .toc-substories li a {
+    display: block; padding: 6px 12px;
+    font-size: 12.5px; color: var(--ink-mute);
+    text-decoration: none; line-height: 1.4;
+    border-left: 2px solid transparent; margin-left: -1px;
+    transition: all 0.15s;
+  }
+  .toc-substories li a:hover, .toc-substories li a.active {
+    color: var(--accent); border-left-color: var(--accent);
+  }
+  .sidebar-spacer { flex: 1; }
+  .sidebar-actions {
+    display: flex; flex-direction: column; gap: 8px;
+    padding-top: 20px; border-top: 1px solid var(--rule);
+  }
+  .side-btn {
+    background: transparent; border: 1px solid var(--rule); color: var(--ink);
+    padding: 9px 14px; border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.05em;
+    text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+    text-align: left; display: flex; justify-content: space-between; align-items: center;
+  }
+  .side-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .side-btn .key { opacity: 0.5; font-size: 10px; }
+  .colophon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+    line-height: 1.6; padding-top: 16px;
+  }
+  .content { padding: 0; min-width: 0; position: relative; }
+  .progress-bar {
+    position: fixed; top: 0; left: var(--side-width); right: 0;
+    height: 2px; background: var(--accent);
+    width: 0%; z-index: 100;
+    transition: width 0.1s linear;
+  }
+  .content-inner { max-width: 720px; padding: 56px 56px 80px; }
+  .lead-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  .lead-title {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-size: 44px; font-weight: 500;
+    letter-spacing: -0.025em; line-height: 1.05; margin-bottom: 20px;
+  }
+  .lead-title em { font-style: italic; color: var(--accent); }
+  .lead-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--ink-mute);
+    margin-bottom: 36px; display: flex; gap: 20px; flex-wrap: wrap;
+  }
+  .lead-meta span { display: flex; align-items: center; gap: 6px; }
+  .editors-note {
+    padding: 28px 32px; background: var(--bg-tint);
+    border-radius: 10px; border-left: 3px solid var(--accent);
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-size: 18px; line-height: 1.55;
+    color: var(--ink-soft); font-style: italic; margin-bottom: 56px;
+  }
+  .editors-note::before {
+    content: "编者按"; display: block; font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  .section { padding-top: 32px; margin-bottom: 24px; scroll-margin-top: 24px; }
+  .section-header {
+    margin-bottom: 28px; padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--accent);
+    letter-spacing: 0.15em; margin-bottom: 8px;
+  }
+  .section h2 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-size: 32px; font-weight: 500;
+    letter-spacing: -0.02em; line-height: 1.1;
+  }
+  .section-sub {
+    color: var(--ink-mute); font-size: 13px; margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .story {
+    border-bottom: 1px solid var(--rule);
+    padding: 24px 0; scroll-margin-top: 24px;
+  }
+  .story:last-child { border-bottom: none; padding-bottom: 8px; }
+  .story-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: var(--ink-mute);
+    margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .tag {
+    display: inline-block; padding: 2px 7px;
+    border: 1px solid var(--rule); border-radius: 3px; font-size: 9.5px;
+  }
+  .tag.cn { color: var(--accent); border-color: var(--accent); }
+  .tag.global { color: var(--ink-soft); }
+  .story h3 {
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-size: 23px; font-weight: 500;
+    line-height: 1.25; letter-spacing: -0.012em;
+    margin-bottom: 10px; cursor: pointer; transition: color 0.2s;
+  }
+  .story h3:hover, .story h3:active { color: var(--accent); }
+  .story-summary { color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+  .story-detail {
+    margin-top: 14px; padding: 18px 20px;
+    background: var(--bg-tint);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 14.5px; line-height: 1.7;
+    color: var(--ink-soft); display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .story-detail.open { display: block; }
+  .story-detail strong { color: var(--ink); font-weight: 600; }
+  .story-detail p + p { margin-top: 10px; }
+  .story-detail .source {
+    display: inline-block; margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--ink-mute);
+    text-decoration: none; border-bottom: 1px dotted var(--ink-mute);
+  }
+  .story-detail .source:hover { color: var(--accent); border-color: var(--accent); }
+  .story-toggle {
+    margin-top: 12px; background: transparent; border: none;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    padding: 0; display: flex; align-items: center; gap: 6px;
+  }
+  .story-toggle::after { content: "→"; transition: transform 0.2s; }
+  .story-toggle.open::after { transform: rotate(90deg); }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .end-mark {
+    text-align: center; margin-top: 64px;
+    font-family: 'Fraunces', 'Noto Serif SC', serif;
+    font-style: italic; color: var(--ink-mute); font-size: 14px;
+  }
+  .menu-toggle {
+    display: none; position: fixed; top: 12px; left: 12px; z-index: 60;
+    width: 40px; height: 40px;
+    background: var(--ink); color: var(--bg);
+    border: none; border-radius: 8px; cursor: pointer;
+    align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px var(--paper-shadow);
+  }
+  .menu-toggle svg { width: 18px; height: 18px; }
+  .scrim {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0, 0, 0, 0.4); z-index: 55;
+  }
+  @media (max-width: 900px) {
+    :root { --side-width: 0px; }
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 280px; height: 100vh;
+      z-index: 65; transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      box-shadow: 4px 0 20px var(--paper-shadow);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .scrim.show { display: block; }
+    .menu-toggle { display: flex; }
+    .progress-bar { left: 0; }
+    .content-inner { padding: 60px 28px 60px; }
+    .lead-title { font-size: 36px; }
+  }
+  @media (max-width: 480px) {
+    .content-inner { padding: 56px 20px 60px; }
+    .lead-title { font-size: 32px; }
+    .editors-note { padding: 22px 24px; font-size: 16px; }
+    .section h2 { font-size: 26px; }
+  }
+  @media print {
+    .sidebar, .menu-toggle, .scrim, .progress-bar, .story-toggle { display: none; }
+    .layout { grid-template-columns: 1fr; }
+    .story-detail { display: block !important; }
+    body { background: white; color: black; }
+    .content-inner { max-width: 100%; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" id="menuToggle" aria-label="目录">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-tag">AI · Internet · Intelligence</div>
+      <div class="brand-mark">KK <em>Daily</em></div>
+      <div class="brand-meta">
+        <div><span class="dot"></span>2026年5月8日 周五</div>
+        <div><span class="dot"></span>第 001 期 · 约 1920 字</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="toc-label">目录 / Contents</div>
+      <div class="toc-list" id="tocList">
+        <div class="toc-item-wrap">
+          <a href="#sec-1" class="toc-item" data-target="sec-1">
+            <span class="toc-num">01</span>
+            <span class="toc-title">大模型动态</span>
+            <span class="toc-count">3</span>
+          </a>
+          <ul class="toc-substories">
+            <li><a href="#story-1-1" data-target="story-1-1">Anthropic 年化收入据报突破 440 亿美元，反超 OpenAI</a></li>
+            <li><a href="#story-1-2" data-target="story-1-2">OpenRouter 调用榜：中国模型连续两月领先，前十占六席</a></li>
+            <li><a href="#story-1-3" data-target="story-1-3">Chrome 被发现静默安装约 4GB 本地 AI 模型</a></li>
+          </ul>
+        </div>
+        <div class="toc-item-wrap">
+          <a href="#sec-2" class="toc-item" data-target="sec-2">
+            <span class="toc-num">02</span>
+            <span class="toc-title">产品发布</span>
+            <span class="toc-count">3</span>
+          </a>
+          <ul class="toc-substories">
+            <li><a href="#story-2-1" data-target="story-2-1">Salesforce 推出 headless 架构，全平台向 AI Agent 开放 API</a></li>
+            <li><a href="#story-2-2" data-target="story-2-2">智谱 API 两轮上调累计 83%，调用量反增 400%</a></li>
+            <li><a href="#story-2-3" data-target="story-2-3">VS Code 新版 Copilot 加入代码归因功能</a></li>
+          </ul>
+        </div>
+        <div class="toc-item-wrap">
+          <a href="#sec-3" class="toc-item" data-target="sec-3">
+            <span class="toc-num">03</span>
+            <span class="toc-title">融资动态</span>
+            <span class="toc-count">2</span>
+          </a>
+          <ul class="toc-substories">
+            <li><a href="#story-3-1" data-target="story-3-1">Sierra 完成 9.5 亿美元 E 轮，估值 158 亿美元</a></li>
+            <li><a href="#story-3-2" data-target="story-3-2">月之暗面、阶跃星辰启动港股 IPO 筹备</a></li>
+          </ul>
+        </div>
+        <div class="toc-item-wrap">
+          <a href="#sec-4" class="toc-item" data-target="sec-4">
+            <span class="toc-num">04</span>
+            <span class="toc-title">技术论文</span>
+            <span class="toc-count">2</span>
+          </a>
+          <ul class="toc-substories">
+            <li><a href="#story-4-1" data-target="story-4-1">《Agentic Reasoning》：将工具调用 Agent 嵌入推理链</a></li>
+            <li><a href="#story-4-2" data-target="story-4-2">多 Agent 真的比单模型强吗？系统性评测给出否定答案</a></li>
+          </ul>
+        </div></div>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="sidebar-actions">
+      <button class="side-btn" id="expandAll">展开全部 <span class="key">⇧</span></button>
+      <button class="side-btn" id="themeToggle">夜间模式 <span class="key">◐</span></button>
+    </div>
+
+    <div class="colophon">
+      由 Claude API 自动生成<br>
+      下期同一时间 · 见
+    </div>
+  </aside>
+
+  <div class="content">
+    <div class="progress-bar" id="progress"></div>
+    <div class="content-inner">
+
+      <div class="lead-eyebrow">Issue 001 · 2026.05.08</div>
+      <h1 class="lead-title">今天的<em>AI</em>世界<br>发生了什么</h1>
+      <div class="lead-meta">
+        <span><span class="dot"></span>4 个分类</span>
+        <span><span class="dot"></span>10 条要闻</span>
+        <span><span class="dot"></span>预计阅读 6 分钟</span>
+      </div>
+
+      <div class="editors-note">本期看点集中在两条主线：商业化拐点——Anthropic 年化收入据报已超 OpenAI、国内厂商开始反向涨价；格局变化——OpenRouter 平台中国模型调用量已连续两月领先美国。融资侧，Sierra 完成近 10 亿美元 E 轮。论文方向，多 Agent 是否真比单模型好，开始有系统性证据出现。</div>
+
+      
+      <section class="section" id="sec-1">
+        <div class="section-header">
+          <div class="section-num">— 01 / FRONTIER MODELS —</div>
+          <h2>大模型动态</h2>
+          <div class="section-sub">海外 &amp; 国内 · 商业化与格局</div>
+        </div>
+        
+        <article class="story" id="story-1-1">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· 商业化</span>
+          </div>
+          <h3>Anthropic 年化收入据报突破 440 亿美元，反超 OpenAI</h3>
+          <div class="story-summary">B 端渗透率成关键变量，二级市场隐含估值一度触及 1 万亿美元。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>据 Semi Analysis 援引数据，Anthropic 的 ARR 已从 4 月的约 300 亿美元跃升至 5 月的 440 亿美元以上，超过 OpenAI 此前披露的 250 亿美元年化口径。背后核心逻辑是 B 端渗透：Ramp 指数显示，被调研的 5 万家美国企业中，Anthropic 付费客户占比在 3 月升至 30.6%。</p><p>资本市场反应明显——私募二级市场 Anthropic 隐含估值一度触及 1 万亿美元，超过同期 OpenAI 的 8520 亿美元。Claude Code 一款产品在今年 2 月年化已达 25 亿美元。</p>
+            <a class="source" href="https://www.stcn.com/article/detail/3895851.html" target="_blank" rel="noopener">证券时报 ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-1-2">
+          <div class="story-meta">
+            <span class="tag cn">国内</span>
+            <span>· 格局</span>
+          </div>
+          <h3>OpenRouter 调用榜：中国模型连续两月领先，前十占六席</h3>
+          <div class="story-summary">小米 MiMo-V2-Pro 以 4.82 万亿 token 居全平台第一。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>全球开发者中转平台 OpenRouter 的 4 月初当周数据显示，调用量 Top 10 中有 6 个来自中国——依次为小米 MiMo-V2-Pro、阶跃星辰 Step 3.5 Flash、MiniMax M2.7、DeepSeek V3.2、智谱 GLM 5 Turbo、MiniMax M2.5。</p><p>该平台用户构成中美国占 47%、中国仅 6%，但调用结构正在快速变化。自 2 月 9 日当周中国模型首次反超以来，领先态势已持续近两个月。平台调用语言中文不足 5%，意味着中国模型在英文任务上同样具备竞争力。</p>
+            <a class="source" href="https://36kr.com/p/3756517273895689" target="_blank" rel="noopener">36氪 ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-1-3">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· 争议</span>
+          </div>
+          <h3>Chrome 被发现静默安装约 4GB 本地 AI 模型</h3>
+          <div class="story-summary">Nano AI 模型未经显式授权下发至用户设备，引发隐私与磁盘占用质疑。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>多名用户与安全研究者反馈，近期 Chrome 在常规更新中静默部署了一个体积约 4GB 的本地小模型，用于浏览器内 AI 功能。争议点在于推送过程未弹出明显告知，用户无法选择是否启用，也很难定位文件位置。</p><p>Google 此前公开过 Chrome 内置 Gemini Nano 的产品计划，但默认开启策略远超开发者预期。下一阶段 Edge、Safari 是否跟进端侧 AI 默认下发，将是观察重点。</p>
+            <a class="source" href="https://www.tldl.io/blog/ai-news-updates-2026" target="_blank" rel="noopener">TLDL ↗</a>
+          </div>
+        </article>
+      </section>
+      <section class="section" id="sec-2">
+        <div class="section-header">
+          <div class="section-num">— 02 / PRODUCTS —</div>
+          <h2>产品发布</h2>
+          <div class="section-sub">Agent 工具链与企业软件重构</div>
+        </div>
+        
+        <article class="story" id="story-2-1">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· 企业软件</span>
+          </div>
+          <h3>Salesforce 推出 headless 架构，全平台向 AI Agent 开放 API</h3>
+          <div class="story-summary">数据、工作流、任务直接暴露给 Agent 调用，绕过传统 UI 层。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>Salesforce 宣布将整个平台改造为 headless 架构——所有数据访问、工作流执行、任务调度都通过 API 暴露，AI Agent 可直接接入而无需经过 UI。</p><p>这一动作信号意义大于产品意义：它公开承认 SaaS 传统形态正在被 Agent 重构。Salesforce 自己定义了「agent-native software economy」概念，并暗示未来定价将转向基于结果。一方面给上游 Agent 厂商更大舞台，另一方面也压缩了实施服务商的中间利润空间。</p>
+            <a class="source" href="https://www.marketingprofs.com/opinions/2026/54640/ai-update-may-1-2026-ai-news-and-views-from-the-past-week" target="_blank" rel="noopener">MarketingProfs ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-2-2">
+          <div class="story-meta">
+            <span class="tag cn">国内</span>
+            <span>· 定价</span>
+          </div>
+          <h3>智谱 API 两轮上调累计 83%，调用量反增 400%</h3>
+          <div class="story-summary">国内大模型从「亏损换规模」转向「涨价换利润」。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>智谱 CEO 张鹏在 2025 年度业绩说明会披露，公司 API 在 Q1 完成两轮提价（GLM-5 与 GLM-5-Turbo 发布时），累计涨幅 83%，但同期调用量反增 400%。智谱 2025 全年收入 7.243 亿元、同比增 132%。</p><p>背景是 OpenClaw 等 Agent 应用爆发后，Token 消耗增速远超算力供给。这是 2024 年豆包发起价格战以来，国内 API 定价首次进入上行通道。</p>
+            <a class="source" href="https://36kr.com/p/3756517273895689" target="_blank" rel="noopener">36氪 ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-2-3">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· 开发工具</span>
+          </div>
+          <h3>VS Code 新版 Copilot 加入代码归因功能</h3>
+          <div class="story-summary">可显示每段建议来自哪个底层模型/数据，回应版权与可信性诉求。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>微软在 VS Code 的最新 Copilot 更新中加入 attribution 能力——开发者点击任意补全建议，可查看其来源模型与匹配到的训练数据片段。</p><p>这是版权诉讼压力下行业开始落地的实际动作。归因机制不能解决根本争议，但提供了可审计性，这一点在合规导向的企业客户场景下意义不小。Cursor、Cody 等竞品预计会在数月内跟进。</p>
+            <a class="source" href="https://www.tldl.io/blog/ai-news-updates-2026" target="_blank" rel="noopener">TLDL ↗</a>
+          </div>
+        </article>
+      </section>
+      <section class="section" id="sec-3">
+        <div class="section-header">
+          <div class="section-num">— 03 / FUNDING —</div>
+          <h2>融资动态</h2>
+          <div class="section-sub">企业 Agent / 港股 IPO</div>
+        </div>
+        
+        <article class="story" id="story-3-1">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· Mega Round</span>
+          </div>
+          <h3>Sierra 完成 9.5 亿美元 E 轮，估值 158 亿美元</h3>
+          <div class="story-summary">Bret Taylor 创立的客户体验 Agent 公司，半年估值翻 1.5 倍。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>5 月 4 日，OpenAI 董事会主席 Bret Taylor 创立的 Sierra 宣布完成 9.5 亿美元 E 轮融资，投后估值 158 亿美元，较去年秋季的 100 亿美元再度上调。Tiger Global 与 Google GV 领投，Benchmark、Sequoia 等老股东跟投。</p><p>Sierra 主攻企业客服 Agent，ARR 据传已破 1 亿美元。在 OpenAI、Anthropic 估值逼近万亿美元的背景下，VC 正在加速押注非基础模型层的类目冠军。</p>
+            <a class="source" href="https://www.cnbc.com/2026/05/04/bret-taylor-sierra-fundraise-openai.html" target="_blank" rel="noopener">CNBC ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-3-2">
+          <div class="story-meta">
+            <span class="tag cn">国内</span>
+            <span>· IPO</span>
+          </div>
+          <h3>月之暗面、阶跃星辰启动港股 IPO 筹备</h3>
+          <div class="story-summary">国内大模型公司开启上市赛道，融资目的从烧钱转向资本化。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>据《第一财经》披露，月之暗面 Kimi 与阶跃星辰均已启动港股 IPO 筹备；另有一家此前计划被并购的视频大模型公司，也在热度推动下转向赴港上市。</p><p>这是国内大模型行业一个标志性变化——从美元基金/互联网战投支撑，转向公开市场。背景是算力账单持续攀升、商业化压力上行。能否在港股获得合理定价，将是检验商业化成色的关键。</p>
+            <a class="source" href="https://www.stcn.com/article/detail/3895851.html" target="_blank" rel="noopener">证券时报 ↗</a>
+          </div>
+        </article>
+      </section>
+      <section class="section" id="sec-4">
+        <div class="section-header">
+          <div class="section-num">— 04 / RESEARCH —</div>
+          <h2>技术论文</h2>
+          <div class="section-sub">arXiv 精选 · Agent 推理范式</div>
+        </div>
+        
+        <article class="story" id="story-4-1">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· Agent 推理</span>
+          </div>
+          <h3>《Agentic Reasoning》：将工具调用 Agent 嵌入推理链</h3>
+          <div class="story-summary">动态调度 web 搜索、代码执行、结构化记忆，提升复杂任务表现。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>牛津大学 Junde Wu 等人的工作（arXiv: 2502.04644）提出统一的 Agentic Reasoning 框架——模型在推理过程中按需调用三类外部 Agent：web 搜索、代码执行、结构化记忆。</p><p>相比 CoT 在内部推演，这个框架把推理过程外化、可观测、可纠偏。在博士级 GPQA 基准上，框架不依赖更强基模型即取得显著提升。这条思路工程意义大于学术——它给出一套可复用的推理时增强标准件。</p>
+            <a class="source" href="https://arxiv.org/abs/2502.04644" target="_blank" rel="noopener">arXiv 2502.04644 ↗</a>
+          </div>
+        </article>
+        <article class="story" id="story-4-2">
+          <div class="story-meta">
+            <span class="tag global">Global</span>
+            <span>· 评测</span>
+          </div>
+          <h3>多 Agent 真的比单模型强吗？系统性评测给出否定答案</h3>
+          <div class="story-summary">对比 CoT、单模型与多 Agent 工作流，发现复杂度未必带来准确率。</div>
+          <button class="story-toggle">详细解读</button>
+          <div class="story-detail">
+            <p>李雅鹏等人的工作（arXiv: 2601.13243）首次系统比较了三种推理范式——直接生成、CoT 增强单模型、代表性多 Agent 系统（MAS）。结论挑战了行业默认假设：结构越复杂越强并不普遍成立。</p><p>论文还引入新基准 MIMeBench，评估闭式题难以覆盖的语义抽象能力。对从业者的直接启发是：先评估任务是否真的需要协作，而不是把多 Agent 当作默认选项。代码已开源。</p>
+            <a class="source" href="https://www.arxiv.org/abs/2601.13243" target="_blank" rel="noopener">arXiv 2601.13243 ↗</a>
+          </div>
+        </article>
+      </section>
+
+      <div class="end-mark">— 完 —</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = scrolled + '%';
+  });
+  document.querySelectorAll('.story-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const detail = btn.nextElementSibling;
+      const open = detail.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.firstChild.textContent = open ? '收起' : '详细解读';
+    });
+  });
+  document.querySelectorAll('.story h3').forEach(h => {
+    h.addEventListener('click', () => {
+      const btn = h.parentElement.querySelector('.story-toggle');
+      if (btn) btn.click();
+    });
+  });
+  const expandAllBtn = document.getElementById('expandAll');
+  let allOpen = false;
+  expandAllBtn.addEventListener('click', () => {
+    allOpen = !allOpen;
+    document.querySelectorAll('.story-detail').forEach(d => d.classList.toggle('open', allOpen));
+    document.querySelectorAll('.story-toggle').forEach(b => {
+      b.classList.toggle('open', allOpen);
+      b.firstChild.textContent = allOpen ? '收起' : '详细解读';
+    });
+    expandAllBtn.firstChild.textContent = allOpen ? '全部收起 ' : '展开全部 ';
+  });
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    themeBtn.firstChild.textContent = cur === 'dark' ? '日间模式 ' : '夜间模式 ';
+  });
+  const sidebar = document.getElementById('sidebar');
+  const scrim = document.getElementById('scrim');
+  const menuToggle = document.getElementById('menuToggle');
+  const closeMenu = () => { sidebar.classList.remove('open'); scrim.classList.remove('show'); };
+  menuToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+    scrim.classList.toggle('show');
+  });
+  scrim.addEventListener('click', closeMenu);
+  document.querySelectorAll('.toc-item, .toc-substories a').forEach(a => {
+    a.addEventListener('click', e => {
+      const href = a.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth <= 900) closeMenu();
+    });
+  });
+  const sectionEls = document.querySelectorAll('.section');
+  const tocItems = document.querySelectorAll('.toc-item');
+  const tocWraps = document.querySelectorAll('.toc-item-wrap');
+  const storyEls = document.querySelectorAll('.story');
+  const subLinks = document.querySelectorAll('.toc-substories a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocItems.forEach(it => it.classList.toggle('active', it.dataset.target === id));
+        tocWraps.forEach(w => {
+          const link = w.querySelector('.toc-item');
+          w.classList.toggle('expanded', link && link.dataset.target === id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+  sectionEls.forEach(s => sectionObserver.observe(s));
+  const storyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        subLinks.forEach(l => l.classList.toggle('active', l.dataset.target === id));
+      }
+    });
+  }, { rootMargin: '-30% 0px -50% 0px', threshold: 0 });
+  storyEls.forEach(s => storyObserver.observe(s));
+</script>
+</body>
+</html>
